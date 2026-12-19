@@ -3,7 +3,6 @@ import { useLocalStorage } from '../hooks/useLocalStorage.js'
 
 function CartProvider({ children }) {
   const [cart, setCart] = useLocalStorage('campuseats-cart', [])
-  const [orders, setOrders] = useLocalStorage('campuseats-orders', [])
 
   const count = cart.reduce((sum, line) => sum + line.qty, 0)
   const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0)
@@ -40,29 +39,13 @@ function CartProvider({ children }) {
     )
   }
 
-  // Saves the order WITH the notes (items keep their note), then clears the cart.
-  function placeOrder(details) {
-    const order = {
-      id: String(Date.now()),
-      ...details,
-      items: cart,
-      total,
-      placedAt: new Date().toISOString(),
-    }
-    setOrders((prev) => [order, ...prev])
+  function clearCart() {
     setCart([])
   }
 
   const value = {
-    cart,
-    orders,
-    count,
-    total,
-    addToCart,
-    changeQty,
-    removeFromCart,
-    changeNote,
-    placeOrder,
+    cart, count, total,
+    addToCart, changeQty, removeFromCart, changeNote, clearCart,
   }
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>

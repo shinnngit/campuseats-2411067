@@ -181,3 +181,7 @@ a.card.vendor { text-decoration: none; color: inherit; }
 .btn-outline { background: #fff; color: #00685e; border: 1px solid #00685e; }
 .user-name { color: #fff; margin-left: 1rem; }
 .nav .link { margin-left: 1rem; }
+.status-steps { display: flex; gap: 0.4rem; list-style: none; padding: 0; flex-wrap: wrap; }
+.status-steps li { padding: 0.15rem 0.6rem; border-radius: 999px; background: #eef0f3; font-size: 0.8rem; }
+.status-steps li.done { background: #00685e; color: #fff; }
+.order-list { list-style: none; padding: 0; display: grid; gap: 1rem; }

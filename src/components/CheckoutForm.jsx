@@ -2,7 +2,6 @@ import { useState } from 'react'
 
 const MAHALLAHS = ['Ali', 'Aminah', 'Faruq', 'Asiah', 'Bilal', 'Hafsa', 'Uthman', 'Zubair']
 
-// values in, errors out. Empty object = valid.
 function validate(values) {
   const errors = {}
   if (values.name.trim().length < 3) {
@@ -19,8 +18,8 @@ function validate(values) {
   return errors
 }
 
-function CheckoutForm({ onPlaceOrder }) {
-  const [values, setValues] = useState({ name: '', mahallah: '', pickupTime: '' })
+function CheckoutForm({ defaultName = '', onPlaceOrder }) {
+  const [values, setValues] = useState({ name: defaultName, mahallah: '', pickupTime: '' })
   const [errors, setErrors] = useState({})
 
   function handleChange(event) {
