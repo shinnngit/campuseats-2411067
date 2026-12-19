@@ -16,9 +16,14 @@ function OrdersPage() {
         {orders.map((order) => (
           <li key={order.id} className="card">
             <p className="cart-name">{order.vendorName} · pickup {order.pickupTime}</p>
-            <p className="muted">
-              {order.items.map((i) => `${i.qty}× ${i.name}`).join(', ')}
-            </p>
+            <ul className="muted">
+              {order.items.map((i) => (
+                <li key={i.itemId}>
+                  {i.qty}× {i.name}
+                  {i.note && <span> — Note: {i.note}</span>}
+                </li>
+              ))}
+            </ul>
             <p className="muted">
               Placed {order.createdAt ? order.createdAt.toDate().toLocaleString('en-MY') : 'just now'}
             </p>
