@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { Link, useParams } from 'react-router'
 import { useVendor } from '../hooks/useVendor.js'
 import MenuList from '../components/MenuList.jsx'
@@ -7,16 +8,22 @@ function VendorPage() {
   const { id } = useParams()
   const { vendor, menu, loading, error } = useVendor(id)
 
+  // Same item objects between renders unless the menu or vendor really changed.
+  const items = useMemo(
+    () =>
+      vendor
+        ? menu.map((item) => ({
+            ...item,
+            vendorName: vendor.name,
+            vendorOwnerUid: vendor.ownerUid ?? null,
+          }))
+        : [],
+    [menu, vendor],
+  )
+
   if (loading) return <Loading />
   if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
   if (!vendor) return <p>Vendor not found. <Link to="/">Back to vendors</Link></p>
-
-  // Each cart line must know its vendor and the vendor's owner.
-  const items = menu.map((item) => ({
-    ...item,
-    vendorName: vendor.name,
-    vendorOwnerUid: vendor.ownerUid ?? null,
-  }))
 
   return (
     <section>
