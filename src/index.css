@@ -189,3 +189,5 @@ a.card.vendor { text-decoration: none; color: inherit; }
 .order-actions input { width: auto; }
 .btn-small { padding: 0.3rem 0.8rem; font-size: 0.85rem; }
 .row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; align-items: start; }
+@media (max-width: 720px) { .dash-grid { grid-template-columns: 1fr; } }
