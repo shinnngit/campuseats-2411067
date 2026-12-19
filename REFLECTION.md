@@ -30,3 +30,22 @@ The notes are stored in the orders collection, at orders/{orderId}, inside the i
 It is read and shown in OrdersPage.jsx with this line:
 {i.note && <span> — Note: {i.note}</span>}
 I can see the note in the order document in the Firestore console.
+
+## Week 7
+
+**1. One rule explained (creating an order)**
+allow create: if signedIn()
+  && request.resource.data.studentUid == request.auth.uid
+  && request.resource.data.status == 'Received'
+  && request.resource.data.vendorOwnerUid == vendorOwner(request.resource.data.vendorId);
+
+signedIn() means only logged-in users can create an order, so guests are blocked. The studentUid in the new order must be the same as the logged-in user's uid, so a student cannot place an order in someone else's name. The status must be 'Received', so nobody can create an order that is already 'Ready' or 'Collected'. The last line calls vendorOwner() to look up the shop in the vendors collection, and the vendorOwnerUid in the order must match that shop's real owner. This stops someone writing a fake owner on the order. If any one condition is false, Firestore rejects the whole write.
+
+**2. Who can read and write what**
+- users: a user can read their own profile, and an admin can read all. A new user can create only their own profile and only with the role student. A user can update their own profile but cannot change their role. Only an admin can change roles or delete.
+- vendors: anyone can read approved shops. The owner and the admin can also read unapproved ones. A user can create a shop only for themselves with approved set to false. The owner can update their shop but cannot change approved or ownerUid. The admin can do everything, including approving and deleting.
+- menu: anyone can read. Only the shop owner or an admin can write (add, edit, delete).
+- orders: the student, the vendor owner and the admin can read. A student can create an order only for themselves. The vendor owner can update only the status field. The student can change only pickupTime or cancel, and only while the status is Received.
+
+**3. Why hiding buttons in React is not enough**
+Hiding the vendor buttons only changes what the page shows. Anyone can open F12, or use their own code, and call Firestore directly with their login. So a student could still try to update a menu price even without seeing the button. What really stops it is the security rules, because Google checks them on every request on the server. For the menu, the rule only allows a write if the user is the shop owner or an admin, so a student gets permission-denied. I tested this in the Rules Playground.
