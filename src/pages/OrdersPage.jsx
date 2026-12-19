@@ -1,5 +1,6 @@
 import { useMyOrders } from '../hooks/useMyOrders.js'
 import OrderStatus from '../components/OrderStatus.jsx'
+import OrderActions from '../components/OrderActions.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 
 function OrdersPage() {
@@ -29,6 +30,7 @@ function OrdersPage() {
             </p>
             <p className="price">RM {order.total.toFixed(2)}</p>
             <OrderStatus status={order.status} />
+            {order.status === 'Received' && <OrderActions order={order} />}
           </li>
         ))}
       </ul>
