@@ -32,3 +32,8 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Help setting up Firebase, .env.local, AuthProvider, login/register pages, protected routes, and the notes feature for signed-in users.
 - What I kept, changed or rejected, and why: Kept the structure from the lab sheet. Typed the code myself and tested register, login, logout and the redirect.
 - One thing the AI got wrong and how I fixed it: It told me to test the new routes before I had made all the new files, so Vite said it could not resolve AuthProvider and ProtectedRoute. I checked my file tree and created the missing files.
+## Week 6
+- Tool(s): Claude
+- What I asked for: Help with Firestore setup, seeding, live reads with onSnapshot, placing orders with a batch, change and cancel order, and saving notes inside the order.
+- What I kept, changed or rejected, and why: Kept the services layer and structure from the lab sheet. Typed the code myself and tested every step, including changing data in the Firestore console.
+- One thing the AI got wrong and how I fixed it: It told me to commit the docs folder using the name docs/m2, but my folder was called M2 and Git did not see the rename. I fixed it with git rm --cached and git add.
