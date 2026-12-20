@@ -44,3 +44,8 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Help with user roles, RoleRoute, the vendor application and admin approval, the vendor dashboard, and the Firestore security rules.
 - What I kept, changed or rejected, and why: Kept the structure from the lab sheet. Typed the code myself and tested with three accounts (admin, vendor and student) and the Rules Playground.
 - One thing the AI got wrong and how I fixed it: My first Rules Playground screenshot used an order from Kafe Mahallah Aminah, not my own shop, and the report needs my own shop's data. Claude pointed this out, so I placed a new order from Bab Al-Yaman and retook the screenshots.
+## Week 8
+- Tool(s): Claude
+- What I asked for: Help with memo, useCallback, useMemo, lazy loading, Vitest tests, Firebase Hosting, and the tested pure functions for my order notes feature.
+- What I kept, changed or rejected, and why: Kept the structure from the lab sheet. I did not use the lab sheet's CartProvider starter as it was, because it had no note field and no changeNote, which would break my notes feature. I typed the code myself and ran the tests after each change.
+- One thing the AI got wrong and how I fixed it: The lab sheet's CartProvider starter had no note field and no changeNote, so it would have broken my order notes feature. I noticed this before pasting it, kept my own version, and added useCallback and useMemo to it myself.
